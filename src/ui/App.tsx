@@ -12,6 +12,7 @@ import { fromHash, toHash } from '../story/urlState.ts';
 import { narrationText, CHAPTERS } from '../story/chapters.ts';
 import { ControlPanel } from './ControlPanel.tsx';
 import { WebGPURequired } from './WebGPURequired.tsx';
+import { REPO_URL } from '../config/site.ts';
 
 /**
  * Restores state from the URL once and then mirrors state into the hash (replaceState: no history spam).
@@ -103,6 +104,9 @@ export function App() {
         <div className="app">
           <header className="app-header">
             <h1 style={{ margin: 0, fontSize: 20, color: 'var(--ink)' }}>Trig identities: the magic hexagon</h1>
+            <a className="repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              Source on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </header>
           <main className="app-main" id="main">
             {/* A keyboard-operable 3D viewport (arrows orbit, +/- zoom): role="application" passes keys through to it,

@@ -1,5 +1,7 @@
 # Trig identities: the magic hexagon
 
+**[▶ Open the live site](https://zrecore.github.io/trig-identities/)** (needs a browser with WebGPU)
+
 Learn all 27 trigonometric identities from one hexagon, in interactive 3D.
 
 The six functions sit on the corners of a hexagon with 1 in the middle (sin, tan, sec down the left; cos, cot,

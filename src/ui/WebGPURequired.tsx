@@ -4,6 +4,7 @@
 import { Button, Heading, InlineAlert, Content } from '@react-spectrum/s2';
 import { allIdentities } from '../domain/identities.ts';
 import { equationSpeech, equationText } from '../domain/mathAst.ts';
+import { REPO_URL } from '../config/site.ts';
 
 /**
  * The "WebGPU required" screen.
@@ -25,6 +26,11 @@ export function WebGPURequired({ reason, onRetry }: { reason: string; onRetry: (
       <Button variant="secondary" onPress={onRetry}>
         Try again
       </Button>
+      <p>
+        <a className="repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          Source on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </p>
       <h2>The 27 identities</h2>
       <ul aria-label="All 27 trig identities">
         {allIdentities().map((id) => (

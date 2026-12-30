@@ -4,17 +4,19 @@
 # (scripts/check.sh). Actions are pinned by commit SHA; update the SHA and the version comment together.
 name: CI and Pages
 
-# Docs-only changes (docs/ and Markdown) start no run: nothing in the build or the site reads them (checked with a
-# grep of src/, scripts/, vite.config.ts and index.html). GitHub's rules for `paths`: a `!` pattern needs a positive
-# pattern before it, the last match wins, and `paths` cannot be combined with `paths-ignore` on one event. There are
-# no required status checks (commits go straight to main), so a skipped run blocks nothing. If something ever starts
-# reading Markdown at build time, remove it from these lists. workflow_dispatch redeploys by hand.
+# Docs-only changes (docs/ and the top-level README, CHANGELOG, CREDITS and PLAN) start no run: nothing in the build
+# or the site reads them (checked with a grep of src/, scripts/, vite.config.ts and index.html). Other Markdown is not
+# excluded, so content the app might import later still rebuilds and redeploys. GitHub's rules for `paths`: a `!`
+# pattern needs a positive pattern before it, the last match wins, and `paths` cannot be combined with `paths-ignore`
+# on one event. There are no required status checks (commits go straight to main), so a skipped run blocks nothing;
+# if required checks are ever added, switch to a changes job that gates the build plus one always-running summary
+# job as the required check, since a trigger-skipped workflow never reports. workflow_dispatch redeploys by hand.
 on:
   push:
     branches: [main]
-    paths: ['**', '!docs/**', '!**.md']
+    paths: ['**', '!docs/**', '!README.md', '!CHANGELOG.md', '!CREDITS.md', '!PLAN.md']
   pull_request:
-    paths: ['**', '!docs/**', '!**.md']
+    paths: ['**', '!docs/**', '!README.md', '!CHANGELOG.md', '!CREDITS.md', '!PLAN.md']
   workflow_dispatch:
 
 permissions:
