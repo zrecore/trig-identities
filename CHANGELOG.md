@@ -7,6 +7,7 @@ All notable changes are recorded here. Versions follow [Semantic Versioning 2.0.
 
 ### Added
 
+- MIT license.
 - Lesson in seven chapters (set up, reciprocals, quotients, products, Pythagorean, exam use, quick test) on a 3D
   hexagon rendered with React Three Fiber on WebGPU only (no WebGL fallback), with looping step animations that
   render only while they move, and a pause control.

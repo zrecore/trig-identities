@@ -64,3 +64,7 @@ WebGPU), `src/ui` (React Spectrum shell), `features/` (Gherkin), `tests/` (Vites
 The hexagon mnemonic is a long-standing classroom device; this project's presentation was inspired by a short
 explainer from math.with.dana. All narration, visuals and code here are original. Fonts and libraries are listed
 in [CREDITS.md](CREDITS.md).
+
+## License
+
+[MIT](LICENSE). Bundled fonts are under the SIL Open Font License 1.1 (see CREDITS.md).

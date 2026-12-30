@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Interactive 3D magic hexagon for the 27 trig identities (React Three Fiber on WebGPU, React Spectrum S2).",
+  "license": "MIT",
   "engines": {
     "node": ">=24.18.0 <25"
   },
