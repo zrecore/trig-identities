@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Experiment output, caches, perf reports (kept on this volume, never /tmp)
+out/
+
+# Playwright / BDD
+.features-gen/
+playwright-report/
+test-results/
+blob-report/
+
+# Local environment and secrets (never committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Machine-specific settings (lock script paths) and private scan patterns (never published)
+config/local.env
+config/privacy-patterns.txt
+
+# Throwaway spikes and probes
+poc/

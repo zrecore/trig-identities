@@ -1,0 +1,32 @@
+# Docker builds and serves the app; browser tests run on the host (PLAN.md §3.1).
+#   docker compose up app                    dev server with hot reload   http://127.0.0.1:${DEV_PORT}
+#   docker compose up -d --wait preview      production bundle            http://127.0.0.1:${PREVIEW_PORT}
+# Ports and memory limits come from config/policy.env (scripts/check.sh passes it with --env-file).
+name: trig-identities
+
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '127.0.0.1:${DEV_PORT:?set by config/policy.env}:5173'
+    volumes:
+      - ./src:/app/src:ro
+      - ./index.html:/app/index.html:ro
+    mem_limit: ${DEV_MEM_LIMIT:?set by config/policy.env}
+    security_opt: [no-new-privileges:true]
+
+  preview:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - '127.0.0.1:${PREVIEW_PORT:?set by config/policy.env}:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: ${PREVIEW_MEM_LIMIT:?set by config/policy.env}

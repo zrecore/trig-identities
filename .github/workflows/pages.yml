@@ -1,0 +1,78 @@
+# Continuous integration and the live site. On every push and pull request: format, lint, typecheck, unit tests
+# (with the test-count check), the lint baseline and a production build. On pushes to main the static build is
+# deployed to GitHub Pages. Browser tests need a real WebGPU GPU, which hosted runners lack, so they run locally
+# (scripts/check.sh). Actions are pinned by commit SHA; update the SHA and the version comment together.
+name: CI and Pages
+
+# Docs-only changes (docs/ and Markdown) start no run: nothing in the build or the site reads them (checked with a
+# grep of src/, scripts/, vite.config.ts and index.html). GitHub's rules for `paths`: a `!` pattern needs a positive
+# pattern before it, the last match wins, and `paths` cannot be combined with `paths-ignore` on one event. There are
+# no required status checks (commits go straight to main), so a skipped run blocks nothing. If something ever starts
+# reading Markdown at build time, remove it from these lists. workflow_dispatch redeploys by hand.
+on:
+  push:
+    branches: [main]
+    paths: ['**', '!docs/**', '!**.md']
+  pull_request:
+    paths: ['**', '!docs/**', '!**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install (locked)
+        run: npm ci --ignore-scripts
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Format
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Lint baseline (presentational literals may only shrink)
+        run: node scripts/lint-baseline.ts
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and property tests (every file must run tests)
+        run: node scripts/test-count.ts
+      - name: Configure Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build the static site
+        run: npx vite build
+        env:
+          # Served from https://<owner>.github.io/<repo>/, so assets resolve under that path.
+          VITE_BASE: ${{ steps.pages.outputs.base_path && format('{0}/', steps.pages.outputs.base_path) || '/' }}
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

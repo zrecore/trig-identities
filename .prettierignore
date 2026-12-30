@@ -1,0 +1,13 @@
+node_modules
+dist
+out
+.features-gen
+playwright-report
+test-results
+package-lock.json
+src/generated
+PLAN.md
+poc
+docs/lessons.md
+tests/visual-baselines
+config/lint-baseline.json
